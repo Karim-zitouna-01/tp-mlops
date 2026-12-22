@@ -45,6 +45,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: modele
+      - name: Prepare lowercase owner
+        run: echo "OWNER=$(echo '${{ github.repository_owner }}' | tr '[:upper:]' '[:lower:]')" >> $GITHUB_ENV
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -55,4 +57,4 @@ jobs:
           context: .
           file: api/Dockerfile
           push: true
-          tags: ghcr.io/${{ github.repository_owner }}/api-modele-ml:${{ github.sha }}
+          tags: ghcr.io/${{ env.OWNER }}/api-modele-ml:${{ github.sha }}
